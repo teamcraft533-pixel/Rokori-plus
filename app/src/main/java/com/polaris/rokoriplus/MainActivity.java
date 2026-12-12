@@ -2,6 +2,7 @@ package com.polaris.rokoriplus;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.WebChromeClient;
@@ -32,6 +33,11 @@ public class MainActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setMediaPlaybackRequiresUserGesture(false);
+        s.setUserAgentString(s.getUserAgentString().replace("; wv", ""));
+
+        getWindow().setStatusBarColor(Color.parseColor("#191B1D"));
+        getWindow().setNavigationBarColor(Color.parseColor("#191B1D"));
+        web.setBackgroundColor(Color.parseColor("#191B1D"));
 
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
@@ -44,6 +50,11 @@ public class MainActivity extends Activity {
                 }
                 openOutside(url.toString(), scheme);
                 return true;
+            }
+
+            @Override
+            public void onPageCommitVisible(WebView v, String url) {
+                v.evaluateJavascript(mod, null);
             }
 
             @Override
